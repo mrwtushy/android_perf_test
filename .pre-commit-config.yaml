@@ -1,0 +1,42 @@
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v4.6.0
+    hooks:
+      - id: trailing-whitespace
+      - id: end-of-file-fixer
+      - id: check-yaml
+      - id: check-json
+      - id: check-toml
+      - id: check-merge-conflict
+      - id: detect-private-key
+      - id: debug-statements
+
+  - repo: https://github.com/charliermarsh/ruff-pre-commit
+    rev: v0.1.15
+    hooks:
+      - id: ruff
+        args: ["--fix"]
+      - id: ruff-format
+
+  - repo: https://github.com/python/mypy
+    rev: v1.8.0
+    hooks:
+      - id: mypy
+        args: ["--show-error-codes"]
+        additional_dependencies: ["types-requests"]
+
+  - repo: local
+    hooks:
+      - id: pytest
+        name: pytest
+        entry: python -m pytest tests/unit/ -v --tb=short
+        language: system
+        pass_filenames: false
+        always_run: true
+
+      - id: coverage
+        name: coverage
+        entry: python -m coverage run -m pytest tests/unit/ && python -m coverage report --fail-under=80
+        language: system
+        pass_filenames: false
+        always_run: true

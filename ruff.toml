@@ -1,0 +1,17 @@
+line-length = 120
+target-version = "py311"
+select = ["E", "F", "W", "I", "B", "C", "N", "P", "Q", "R", "S", "T"]
+ignore = [
+    "E501"
+]
+exclude = [
+    ".venv/",
+    "__pycache__/",
+    ".mypy_cache/",
+    ".pytest_cache/",
+    ".ruff_cache/",
+    "tests/fixtures/"
+]
+
+[format]
+line-length = 120

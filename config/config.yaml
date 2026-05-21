@@ -1,0 +1,54 @@
+# 全局配置
+global:
+  log_level: INFO
+  output_dir: ./output
+  report_template: ./report/templates/report.html
+
+# ADB配置
+adb:
+  adb_path: adb
+  timeout: 30
+  polling_interval: 1000
+
+# Monkey配置
+monkey:
+  package: com.example.app
+  count: 10000
+  throttle: 100
+  seed: null
+  additional_args:
+    - "--pct-touch"
+    - "50"
+    - "--pct-motion"
+    - "30"
+
+# 采集器配置
+collectors:
+  cpu:
+    enabled: true
+    interval: 2000
+  memory:
+    enabled: true
+    interval: 2000
+  fps:
+    enabled: true
+    interval: 1000
+  logcat:
+    enabled: true
+    buffer_size: 1024
+    filter: "*:W"
+
+# 报告配置
+report:
+  generate_csv: true
+  generate_html: true
+  include_charts: true
+  chart_types:
+    - line
+    - bar
+    - trend
+
+# 设备配置
+device:
+  device_id: null
+  serial: null

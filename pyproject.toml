@@ -1,0 +1,72 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "android_perf_test"
+version = "1.0.0"
+description = "Android APP性能测试平台 - 企业级自动化测试解决方案"
+requires-python = ">=3.11"
+dependencies = [
+    "pytest>=7.4",
+    "coverage>=7.0",
+    "mypy>=1.8",
+    "ruff>=0.1.15",
+    "pandas>=2.1",
+    "matplotlib>=3.8",
+    "Jinja2>=3.1",
+    "pre-commit>=3.6"
+]
+
+[project.scripts]
+android-perf-test = "android_perf_test.main:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-v --tb=short"
+filterwarnings = [
+    "error::DeprecationWarning",
+    "error::PendingDeprecationWarning"
+]
+
+[tool.coverage.run]
+source = ["android_perf_test"]
+omit = [
+    "*/tests/*",
+    "*/__init__.py"
+]
+
+[tool.coverage.report]
+show_missing = true
+fail_under = 80
+
+[tool.mypy]
+python_version = "3.11"
+strict = false
+show_error_codes = true
+ignore_missing_imports = true
+follow_imports = "normal"
+exclude = [
+    "tests/.*",
+    ".*__pycache__.*",
+    ".venv/.*"
+]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+select = ["E", "F", "W", "I", "B", "C", "N", "P", "Q", "R", "S", "T"]
+ignore = [
+    "E501"
+]
+exclude = [
+    ".venv/",
+    "__pycache__/",
+    ".mypy_cache/",
+    ".pytest_cache/",
+    ".ruff_cache/"
+]
+
+[tool.ruff.format]
+line-length = 120
