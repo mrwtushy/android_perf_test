@@ -15,7 +15,7 @@ def get_current_timestamp() -> str:
     Returns:
         格式化的时间戳字符串，格式为 YYYYMMDD_HHMMSS
     """
-    return datetime.now().strftime('%Y%m%d_%H%M%S')
+    return datetime.now().strftime("%Y%m%d_%H%M%S")
 
 
 def get_current_datetime() -> datetime:
@@ -28,7 +28,7 @@ def get_current_datetime() -> datetime:
     return datetime.now()
 
 
-def format_datetime(dt: datetime, format_str: str = '%Y-%m-%d %H:%M:%S') -> str:
+def format_datetime(dt: datetime, format_str: str = "%Y-%m-%d %H:%M:%S") -> str:
     """
     格式化日期时间
 
@@ -42,7 +42,7 @@ def format_datetime(dt: datetime, format_str: str = '%Y-%m-%d %H:%M:%S') -> str:
     return dt.strftime(format_str)
 
 
-def parse_datetime(date_str: str, format_str: str = '%Y-%m-%d %H:%M:%S') -> datetime:
+def parse_datetime(date_str: str, format_str: str = "%Y-%m-%d %H:%M:%S") -> datetime:
     """
     解析日期时间字符串
 
@@ -86,12 +86,11 @@ def format_duration(duration: timedelta) -> str:
     minutes = (duration.seconds % 3600) // 60
     seconds = duration.seconds % 60
     milliseconds = duration.microseconds // 1000
-    
+
     if hours > 0:
-        return f'{hours}小时{minutes}分钟{seconds}秒{milliseconds}毫秒'
-    elif minutes > 0:
-        return f'{minutes}分钟{seconds}秒{milliseconds}毫秒'
-    elif seconds > 0:
-        return f'{seconds}秒{milliseconds}毫秒'
-    else:
-        return f'{milliseconds}毫秒'
+        return f"{hours}小时{minutes}分钟{seconds}秒{milliseconds}毫秒"
+    if minutes > 0:
+        return f"{minutes}分钟{seconds}秒{milliseconds}毫秒"
+    if seconds > 0:
+        return f"{seconds}秒{milliseconds}毫秒"
+    return f"{milliseconds}毫秒"

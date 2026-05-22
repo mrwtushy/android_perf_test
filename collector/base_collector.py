@@ -4,8 +4,8 @@
 定义采集器的统一接口，所有具体采集器必须继承此类并实现抽象方法。
 """
 
-import threading
 import logging
+import threading
 from abc import ABC, abstractmethod
 from typing import Any, Dict, Optional
 
@@ -31,7 +31,7 @@ class BaseCollector(ABC):
         self.device_id: Optional[str] = device_id
         self._running: bool = False
         self._lock: threading.Lock = threading.Lock()
-        self.logger: logging.Logger = logging.getLogger('perf_test')
+        self.logger: logging.Logger = logging.getLogger("perf_test")
 
     @abstractmethod
     def start(self) -> None:
@@ -92,9 +92,9 @@ class BaseCollector(ABC):
         Returns:
             ADB命令前缀，包含设备指定
         """
-        adb_path: str = self.config.get('adb', {}).get('adb_path', 'adb')
-        
+        adb_path: str = self.config.get("adb", {}).get("adb_path", "adb")
+
         if self.device_id:
-            return f'{adb_path} -s {self.device_id}'
-        
+            return f"{adb_path} -s {self.device_id}"
+
         return adb_path

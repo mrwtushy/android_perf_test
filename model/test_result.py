@@ -21,29 +21,29 @@ class TestResult:
 
     test_id: str
     """测试唯一标识"""
-    
+
     app_package: str
     """被测应用包名"""
-    
+
     start_time: datetime
     """测试开始时间"""
-    
+
     end_time: Optional[datetime] = None
     """测试结束时间"""
-    
+
     duration: Optional[timedelta] = None
     """测试时长"""
-    
+
     perf_data_list: List[PerfData] = field(default_factory=list)
     """性能数据列表"""
-    
+
     monkey_log: Optional[str] = None
     """Monkey日志路径"""
-    
+
     logcat_path: Optional[str] = None
     """Logcat文件路径"""
-    
-    status: str = 'RUNNING'
+
+    status: str = "RUNNING"
     """测试状态 (RUNNING/COMPLETED/FAILED)"""
 
     def add_perf_data(self, perf_data: PerfData) -> None:
@@ -63,13 +63,13 @@ class TestResult:
             测试摘要字典
         """
         return {
-            'test_id': self.test_id,
-            'app_package': self.app_package,
-            'start_time': self.start_time.strftime('%Y-%m-%d %H:%M:%S'),
-            'end_time': self.end_time.strftime('%Y-%m-%d %H:%M:%S') if self.end_time else None,
-            'duration': str(self.duration) if self.duration else None,
-            'data_points': len(self.perf_data_list),
-            'status': self.status
+            "test_id": self.test_id,
+            "app_package": self.app_package,
+            "start_time": self.start_time.strftime("%Y-%m-%d %H:%M:%S"),
+            "end_time": self.end_time.strftime("%Y-%m-%d %H:%M:%S") if self.end_time else None,
+            "duration": str(self.duration) if self.duration else None,
+            "data_points": len(self.perf_data_list),
+            "status": self.status
         }
 
     def complete(self, end_time: Optional[datetime] = None) -> None:
@@ -83,7 +83,7 @@ class TestResult:
             end_time = datetime.now()
         self.end_time = end_time
         self.duration = end_time - self.start_time
-        self.status = 'COMPLETED'
+        self.status = "COMPLETED"
 
     def fail(self, end_time: Optional[datetime] = None) -> None:
         """
@@ -96,4 +96,4 @@ class TestResult:
             end_time = datetime.now()
         self.end_time = end_time
         self.duration = end_time - self.start_time
-        self.status = 'FAILED'
+        self.status = "FAILED"

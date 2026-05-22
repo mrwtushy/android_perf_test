@@ -7,9 +7,9 @@ CSV导出器
 import logging
 from typing import Dict
 
+from core.exceptions import ReportError, handle_errors
 from model.test_result import TestResult
 from utils.file_utils import ensure_directory, generate_file_name
-from core.exceptions import ReportError, handle_errors
 
 
 class CsvExporter:
@@ -27,8 +27,8 @@ class CsvExporter:
             config: 配置字典
         """
         self.config = config
-        self.output_dir = config.get('global', {}).get('output_dir', './output')
-        self.logger = logging.getLogger('perf_test')
+        self.output_dir = config.get("global", {}).get("output_dir", "./output")
+        self.logger = logging.getLogger("perf_test")
 
     @handle_errors(return_on_error=None)
     def export(self, test_result: TestResult) -> str:
@@ -40,32 +40,32 @@ class CsvExporter:
 
         Returns:
             CSV文件路径
-        
+
         Raises:
             ReportError: 导出失败时
         """
         try:
             # 确保输出目录存在
-            csv_dir = f'{self.output_dir}/csv'
+            csv_dir = f"{self.output_dir}/csv"
             ensure_directory(csv_dir)
-            
+
             # 生成文件名
-            filename = generate_file_name(test_result.test_id, '.csv')
-            filepath = f'{csv_dir}/{filename}'
-            
+            filename = generate_file_name(test_result.test_id, ".csv")
+            filepath = f"{csv_dir}/{filename}"
+
             # 写入CSV文件
-            with open(filepath, 'w', encoding='utf-8') as f:
+            with open(filepath, "w", encoding="utf-8") as f:
                 # 写入表头
-                f.write('timestamp,device_id,metric_type,value,unit\n')
-                
+                f.write("timestamp,device_id,metric_type,value,unit\n")
+
                 # 写入数据
                 for data in test_result.perf_data_list:
-                    f.write(data.to_csv_row() + '\n')
-            
-            self.logger.info(f'CSV文件已导出: {filepath}')
+                    f.write(data.to_csv_row() + "\n")
+
+            self.logger.info(f"CSV文件已导出: {filepath}")
             return filepath
         except Exception as e:
             raise ReportError(
                 message=f"CSV 导出失败: {e}",
-                report_type='csv'
-            )
+                report_type="csv"
+            ) from e

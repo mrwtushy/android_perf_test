@@ -27,7 +27,7 @@ class DataAnalyzer:
             test_result: 测试结果对象
         """
         self.test_result = test_result
-        self.logger = logging.getLogger('perf_test')
+        self.logger = logging.getLogger("perf_test")
 
     def calculate_metrics(self) -> Dict[str, any]:
         """
@@ -37,29 +37,31 @@ class DataAnalyzer:
             分析结果字典
         """
         result = {
-            'summary': self.test_result.get_summary(),
-            'metrics': {}
+            "summary": self.test_result.get_summary(),
+            "metrics": {}
         }
-        
+
         # 按指标类型分组
         grouped_data = self._group_by_metric_type()
-        
+
         # 计算各指标的统计值
         for metric_type, data_list in grouped_data.items():
             if data_list:
                 values = [data.value for data in data_list]
-                result['metrics'][metric_type] = {
-                    'count': len(values),
-                    'min': min(values),
-                    'max': max(values),
-                    'avg': mean(values),
-                    'median': median(values),
-                    'std_dev': stdev(values) if len(values) > 1 else 0,
-                    'unit': data_list[0].unit,
-                    'data_points': values
+                # 将metric_type转换为小写，以便HTML报告生成器正确读取
+                metric_key = metric_type.lower()
+                result["metrics"][metric_key] = {
+                    "count": len(values),
+                    "min": min(values),
+                    "max": max(values),
+                    "avg": mean(values),
+                    "median": median(values),
+                    "std": stdev(values) if len(values) > 1 else 0,
+                    "unit": data_list[0].unit,
+                    "data_points": values
                 }
-        
-        self.logger.debug('性能指标计算完成')
+
+        self.logger.debug("性能指标计算完成")
         return result
 
     def _group_by_metric_type(self) -> Dict[str, List[PerfData]]:
@@ -70,10 +72,10 @@ class DataAnalyzer:
             按指标类型分组的数据字典
         """
         grouped = {}
-        
+
         for data in self.test_result.perf_data_list:
             if data.metric_type not in grouped:
                 grouped[data.metric_type] = []
             grouped[data.metric_type].append(data)
-        
+
         return grouped

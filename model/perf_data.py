@@ -19,19 +19,19 @@ class PerfData:
 
     timestamp: datetime
     """采集时间戳"""
-    
+
     device_id: str
     """设备ID"""
-    
+
     metric_type: str
     """指标类型 (CPU/Memory/FPS/Logcat)"""
-    
+
     value: float
     """指标数值"""
-    
+
     unit: str
     """单位 (%, MB, fps, 行)"""
-    
+
     raw_data: Optional[str] = None
     """原始输出数据，用于调试"""
 
@@ -43,12 +43,12 @@ class PerfData:
             字典表示的性能数据
         """
         return {
-            'timestamp': self.timestamp.strftime('%Y-%m-%d %H:%M:%S.%f'),
-            'device_id': self.device_id,
-            'metric_type': self.metric_type,
-            'value': str(self.value),
-            'unit': self.unit,
-            'raw_data': self.raw_data or ''
+            "timestamp": self.timestamp.strftime("%Y-%m-%d %H:%M:%S.%f"),
+            "device_id": self.device_id,
+            "metric_type": self.metric_type,
+            "value": str(self.value),
+            "unit": self.unit,
+            "raw_data": self.raw_data or ""
         }
 
     def to_csv_row(self) -> str:
@@ -58,5 +58,5 @@ class PerfData:
         Returns:
             CSV格式的字符串
         """
-        timestamp_str = self.timestamp.strftime('%Y-%m-%d %H:%M:%S')
-        return f'{timestamp_str},{self.device_id},{self.metric_type},{self.value},{self.unit}'
+        timestamp_str = self.timestamp.strftime("%Y-%m-%d %H:%M:%S")
+        return f"{timestamp_str},{self.device_id},{self.metric_type},{self.value},{self.unit}"

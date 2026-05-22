@@ -7,28 +7,22 @@ Android APP 性能测试平台主入口
 
 import argparse
 import logging
-import logging.config
-from pathlib import Path
-from typing import Optional
 
 from config.config_loader import ConfigLoader
 from controller.test_controller import TestController
+from core.logging import init_logging, LogLevel
 
 
-def setup_logging(config_path: Path) -> None:
+def setup_logging(log_level: int = LogLevel.INFO) -> None:
     """
     配置日志系统
 
     Args:
-        config_path: 日志配置文件路径
+        log_level: 日志级别
     """
-    if config_path.exists():
-        logging.config.fileConfig(config_path)
-    else:
-        logging.basicConfig(
-            level=logging.INFO,
-            format='%(asctime)s - %(name)s - %(levelname)s - %(module)s:%(lineno)d - %(message)s'
-        )
+    init_logging(log_dir="output/logs", level=log_level)
+    logger = logging.getLogger("perf_test")
+    logger.info("日志系统初始化完成")
 
 
 def parse_args() -> argparse.Namespace:
@@ -38,27 +32,27 @@ def parse_args() -> argparse.Namespace:
     Returns:
         解析后的参数命名空间
     """
-    parser = argparse.ArgumentParser(description='Android APP 性能测试平台')
+    parser = argparse.ArgumentParser(description="Android APP 性能测试平台")
     parser.add_argument(
-        '-c', '--config',
+        "-c", "--config",
         type=str,
-        default='config/config.yaml',
-        help='配置文件路径 (默认: config/config.yaml)'
+        default="config/config.yaml",
+        help="配置文件路径 (默认: config/config.yaml)"
     )
     parser.add_argument(
-        '-p', '--package',
+        "-p", "--package",
         type=str,
-        help='被测应用包名 (覆盖配置文件)'
+        help="被测应用包名 (覆盖配置文件)"
     )
     parser.add_argument(
-        '-d', '--device',
+        "-d", "--device",
         type=str,
-        help='设备ID (覆盖配置文件)'
+        help="设备ID (覆盖配置文件)"
     )
     parser.add_argument(
-        '-o', '--output',
+        "-o", "--output",
         type=str,
-        help='输出目录 (覆盖配置文件)'
+        help="输出目录 (覆盖配置文件)"
     )
     return parser.parse_args()
 
@@ -71,39 +65,38 @@ def main() -> None:
     """
     # 解析命令行参数
     args = parse_args()
-    
+
     # 设置日志
-    log_config_path = Path('config/logging.conf')
-    setup_logging(log_config_path)
-    logger = logging.getLogger('perf_test')
-    
+    setup_logging()
+    logger = logging.getLogger("perf_test")
+
     try:
         # 加载配置
         config_loader = ConfigLoader(args.config)
         config = config_loader.load()
-        
+
         # 应用命令行参数覆盖
         if args.package:
-            config['monkey']['package'] = args.package
+            config["monkey"]["package"] = args.package
         if args.device:
-            config['device']['device_id'] = args.device
+            config["device"]["device_id"] = args.device
         if args.output:
-            config['global']['output_dir'] = args.output
-        
-        logger.info('性能测试平台启动')
+            config["global"]["output_dir"] = args.output
+
+        logger.info("性能测试平台启动")
         logger.info(f'被测应用: {config["monkey"]["package"]}')
         logger.info(f'输出目录: {config["global"]["output_dir"]}')
-        
+
         # 创建测试控制器并执行测试
         controller = TestController(config)
         controller.start_test()
-        
-        logger.info('性能测试完成')
-        
+
+        logger.info("性能测试完成")
+
     except Exception as e:
-        logger.error(f'测试执行失败: {str(e)}', exc_info=True)
+        logger.error(f"测试执行失败: {str(e)}", exc_info=True)
         raise
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     main()

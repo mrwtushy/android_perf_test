@@ -6,8 +6,8 @@
 
 from .base_collector import BaseCollector
 from .cpu_collector import CpuCollector
-from .mem_collector import MemCollector
 from .fps_collector import FpsCollector
 from .logcat_collector import LogcatCollector
+from .mem_collector import MemCollector
 
-__all__ = ['BaseCollector', 'CpuCollector', 'MemCollector', 'FpsCollector', 'LogcatCollector']
+__all__ = ["BaseCollector", "CpuCollector", "MemCollector", "FpsCollector", "LogcatCollector"]

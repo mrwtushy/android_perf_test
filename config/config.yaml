@@ -12,15 +12,16 @@ adb:
 
 # Monkey配置
 monkey:
-  package: com.example.app
-  count: 10000
+  package: com.bento.justfab
+  count: 600
   throttle: 100
   seed: null
-  additional_args:
-    - "--pct-touch"
-    - "50"
-    - "--pct-motion"
-    - "30"
+  pct_touch: 60
+  pct_motion: 35
+  pct_trackball: 0
+  pct_nav: 0
+  pct_syskeys: 0
+  pct_appswitch: 0
 
 # 采集器配置
 collectors:
